@@ -59,22 +59,22 @@ export const PROJECTS: ProjectItem[] = [
         },
     },
     {
-        slug: "inventario",
-        title: "Inventário Inteligente",
-        context: "Gestão Operacional & IA Local",
+        slug: "conectai",
+        title: "Conectaí",
+        context: "SaaS de Gestão Operacional",
         year: "2026",
         summary:
-            "Sistema de gestão de estoque e rastreabilidade operacional que une integridade transacional no PostgreSQL via Supabase a um assistente analítico executado localmente via Ollama com Function Calling.",
-        imageSrc: "/projects/inventario.png",
+            "Plataforma SaaS multi-tenant para gestão operacional de lanchonetes, cafés e restaurantes, reunindo frente de caixa (PDV), tela da cozinha em tempo real (KDS), mesas, estoque e relatórios financeiros.",
+        imageSrc: "/projects/conectai.png",
         aspectRatio: "aspect-[16/10]",
-        githubUrl: "https://github.com/Jhnvida/inventario-tcc",
+        liveUrl: "https://conectai-five.vercel.app/",
         sections: {
             overview:
-                "O controle de inventário físico em empresas costuma sofrer com dois gargalos críticos: divergências de saldo decorrentes de concorrência operacional e a dificuldade de extrair inteligência ágil a partir de milhares de movimentações diárias. O Inventário Inteligente foi desenvolvido para resolver essa lacuna, unificando catalogação detalhada (SKU, localização física, limites de segurança), auditoria rigorosa de entradas e saídas e fluxos transacionais completos de pedidos de compra e venda em uma plataforma web de alta velocidade.",
+                "A rotina de lanchonetes, cafés e restaurantes frequentemente depende de ferramentas desconectadas entre o balcão, o salão e a cozinha, gerando gargalos no atendimento, erros de comunicação no preparo e pouca visibilidade financeira no fechamento do dia. O Conectaí está sendo desenvolvido para unificar toda essa operação em uma plataforma SaaS multi-tenant clara, rápida e confiável — cobrindo desde a venda no PDV e o controle de mesas e comandas até o acompanhamento na cozinha (KDS), gestão de estoque com fichas técnicas e análise de resultados.",
             solutions:
-                "Para garantir blindagem contra inconsistências de estoque, todas as operações de movimentação e baixa de pedidos foram modeladas diretamente no PostgreSQL do Supabase por meio de Stored Procedures (RPCs) com transações atômicas ACID. O grande diferencial está na integração de um assistente de IA conversacional executado 100% localmente via Ollama (modelo Llama 3.2), equipado com Function Calling determinístico e guardrails de escopo: o operador pode consultar métricas, análises de curva ABC e previsões de ruptura de estoque em linguagem natural, com segurança de dados garantida e sem dependência de APIs em nuvem.",
+                "Construído com Next.js 16 (App Router e Server Actions), React 19, TypeScript e PostgreSQL no Supabase, o sistema adota isolamento multi-tenant rigoroso via Row Level Security (RLS), Stored Procedures (RPCs) com transações atômicas e sincronização em tempo real entre PDV, salão e KDS via Supabase Realtime. A plataforma inclui ainda suporte a dispositivos compartilhados com troca rápida de operadores por PIN, impressão térmica (58mm/80mm) roteada por estação de produção, controle de caixa por turno, matriz de planos (Essencial e Profissional) com módulos opcionais e um painel administrativo SaaS protegido por MFA.",
             results:
-                "Uma solução corporativa robusta e moderna construída com React 19 (aproveitando o React Compiler para eliminar re-renderizações supérfluas), TypeScript rigoroso, Vite 8 e Tailwind CSS v4. A interface conta com painel de controle executivo em tempo real, navegação fluida orquestrada por GSAP e rotas protegidas por autenticação segura. O projeto conta com testes automatizados nativos do Node.js, conformidade estrita de linting com Oxlint e código-fonte público no GitHub.",
+                "Com estética B2B minimalista e estilização em Tailwind CSS v4 combinada a microinterações em GSAP, o Conectaí prioriza velocidade operacional e baixa fricção no uso diário. Em desenvolvimento ativo, o projeto já conta com uma arquitetura de produção sólida, validação de dados com Zod, migrations versionadas no PostgreSQL e cobertura de testes automatizados com Vitest (unitários e Server Actions) e pgTAP (integridade transacional e políticas de segurança diretamente no banco).",
         },
     },
 ];
