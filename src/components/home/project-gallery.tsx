@@ -1,6 +1,5 @@
 "use client";
 
-import { useSmoothScroll } from "@/components/providers/smooth-scroll-provider";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,11 +11,13 @@ function FullscreenProjectCard({
     index,
     cardRef,
     imageRef,
+    dimRef,
 }: {
     project: ProjectItem;
     index: number;
     cardRef: (el: HTMLElement | null) => void;
     imageRef: (el: HTMLDivElement | null) => void;
+    dimRef: (el: HTMLDivElement | null) => void;
 }) {
     const [imageError, setImageError] = useState(false);
     const hasImage = Boolean(project.imageSrc && !imageError);
@@ -83,6 +84,12 @@ function FullscreenProjectCard({
                             )}
                         </div>
                     </div>
+
+                    <div
+                        ref={dimRef}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0"
+                    />
                 </div>
             </div>
         </article>
@@ -90,10 +97,10 @@ function FullscreenProjectCard({
 }
 
 export function ProjectGallery() {
-    const { lenis } = useSmoothScroll();
     const sectionRef = useRef<HTMLElement>(null);
     const cardRefs = useRef<(HTMLElement | null)[]>([]);
     const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const dimRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
@@ -108,24 +115,44 @@ export function ProjectGallery() {
             cardRefs.current.forEach((card, idx) => {
                 if (idx === 0 || !card) return;
                 const imgContainer = imageRefs.current[idx];
-                if (!imgContainer) return;
+                const prevDim = dimRefs.current[idx - 1];
 
-                gsap.fromTo(
-                    imgContainer,
-                    { yPercent: -5 },
-                    {
-                        yPercent: 0,
-                        ease: "none",
-                        force3D: true,
-                        scrollTrigger: {
-                            trigger: card,
-                            start: "top bottom",
-                            end: "top top",
-                            scrub: 0.3,
-                            invalidateOnRefresh: true,
+                if (imgContainer) {
+                    gsap.fromTo(
+                        imgContainer,
+                        { yPercent: -5 },
+                        {
+                            yPercent: 0,
+                            ease: "none",
+                            force3D: true,
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top bottom",
+                                end: "top top",
+                                scrub: 0.3,
+                                invalidateOnRefresh: true,
+                            },
                         },
-                    },
-                );
+                    );
+                }
+
+                if (prevDim) {
+                    gsap.fromTo(
+                        prevDim,
+                        { opacity: 0 },
+                        {
+                            opacity: 0.22,
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top bottom",
+                                end: "top top",
+                                scrub: 0.3,
+                                invalidateOnRefresh: true,
+                            },
+                        },
+                    );
+                }
             });
         }, sectionRef);
 
@@ -138,119 +165,6 @@ export function ProjectGallery() {
             ctx.revert();
         };
     }, []);
-
-    useEffect(() => {
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (prefersReducedMotion || !lenis || !sectionRef.current) return;
-
-        const sectionEl = sectionRef.current;
-        let settleTimer: NodeJS.Timeout | null = null;
-        let isTouching = false;
-        let isProgrammaticNav = false;
-        let isSnapping = false;
-
-        const handleTouchStart = () => {
-            isTouching = true;
-            isSnapping = false;
-            if (settleTimer) clearTimeout(settleTimer);
-        };
-
-        const handleTouchEnd = () => {
-            isTouching = false;
-            scheduleSnapCheck();
-        };
-
-        const handleAnchorClick = (e: MouseEvent) => {
-            const anchor = (e.target as HTMLElement)?.closest<HTMLAnchorElement>('a[href*="#"]');
-            if (anchor) {
-                isProgrammaticNav = true;
-                isSnapping = false;
-                if (settleTimer) clearTimeout(settleTimer);
-                setTimeout(() => {
-                    isProgrammaticNav = false;
-                }, 1400);
-            }
-        };
-
-        window.addEventListener("touchstart", handleTouchStart, { passive: true });
-        window.addEventListener("touchend", handleTouchEnd, { passive: true });
-        window.addEventListener("touchcancel", handleTouchEnd, { passive: true });
-        document.addEventListener("click", handleAnchorClick, { capture: true });
-
-        const scheduleSnapCheck = () => {
-            if (settleTimer) clearTimeout(settleTimer);
-            if (isTouching || isProgrammaticNav || isSnapping) return;
-
-            settleTimer = setTimeout(() => {
-                if (isTouching || isProgrammaticNav || isSnapping) return;
-
-                if (Math.abs(lenis.velocity) > 0.08) {
-                    scheduleSnapCheck();
-                    return;
-                }
-
-                const currentScroll = lenis.scroll;
-                const sectionRect = sectionEl.getBoundingClientRect();
-                const sectionTop = currentScroll + sectionRect.top;
-                const vh = window.innerHeight;
-                const projectCount = PROJECTS.length;
-                const maxSnapScroll = sectionTop + (projectCount - 1) * vh;
-
-                const zoneMargin = 60;
-                if (currentScroll < sectionTop - zoneMargin || currentScroll > maxSnapScroll + zoneMargin) {
-                    return;
-                }
-
-                const targets: number[] = [];
-                for (let i = 0; i < projectCount; i++) {
-                    targets.push(sectionTop + i * vh);
-                }
-
-                let closestTarget = targets[0];
-                let minDistance = Math.abs(currentScroll - targets[0]);
-
-                for (let i = 1; i < targets.length; i++) {
-                    const dist = Math.abs(currentScroll - targets[i]);
-                    if (dist < minDistance) {
-                        minDistance = dist;
-                        closestTarget = targets[i];
-                    }
-                }
-
-                if (minDistance < 4) return;
-
-                if (currentScroll < sectionTop && Math.abs(currentScroll - sectionTop) > vh * 0.3) {
-                    return;
-                }
-                if (currentScroll > maxSnapScroll && Math.abs(currentScroll - maxSnapScroll) > vh * 0.3) {
-                    return;
-                }
-
-                isSnapping = true;
-                lenis.scrollTo(closestTarget, {
-                    duration: 0.65,
-                    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    lock: false,
-                    onComplete: () => {
-                        isSnapping = false;
-                    },
-                });
-            }, 180);
-        };
-
-        const unsubscribeScroll = lenis.on("scroll", () => {
-            scheduleSnapCheck();
-        });
-
-        return () => {
-            if (settleTimer) clearTimeout(settleTimer);
-            unsubscribeScroll();
-            window.removeEventListener("touchstart", handleTouchStart);
-            window.removeEventListener("touchend", handleTouchEnd);
-            window.removeEventListener("touchcancel", handleTouchEnd);
-            document.removeEventListener("click", handleAnchorClick, { capture: true });
-        };
-    }, [lenis]);
 
     return (
         <section
@@ -269,6 +183,9 @@ export function ProjectGallery() {
                     }}
                     imageRef={(el) => {
                         imageRefs.current[index] = el;
+                    }}
+                    dimRef={(el) => {
+                        dimRefs.current[index] = el;
                     }}
                 />
             ))}

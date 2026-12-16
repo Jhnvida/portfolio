@@ -31,13 +31,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         const isReducedMotion = reducedMotionQuery.matches;
 
         const lenis = new Lenis({
-            duration: isReducedMotion ? 0 : MOTION.duration.scroll,
-            easing: isReducedMotion ? (t) => t : (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            lerp: isReducedMotion ? 1 : 0.085,
             orientation: "vertical",
             gestureOrientation: "vertical",
             smoothWheel: !isReducedMotion,
-            wheelMultiplier: 1,
-            touchMultiplier: 1.2,
+            wheelMultiplier: 0.9,
+            touchMultiplier: 1,
             autoRaf: false,
         });
 
@@ -99,10 +98,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
         const handleReducedMotionChange = (e: MediaQueryListEvent) => {
             if (e.matches) {
-                lenis.options.duration = 0;
+                lenis.options.lerp = 1;
                 lenis.options.smoothWheel = false;
             } else {
-                lenis.options.duration = MOTION.duration.scroll;
+                lenis.options.lerp = 0.085;
                 lenis.options.smoothWheel = true;
             }
         };

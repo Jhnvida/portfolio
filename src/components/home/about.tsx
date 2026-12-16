@@ -127,9 +127,9 @@ export function About() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-10 sm:gap-x-16 md:gap-x-20 gap-y-10 sm:gap-y-12">
+                    <div className="grid grid-cols-2 gap-x-6 sm:gap-x-16 md:gap-x-20 gap-y-10 sm:gap-y-12">
                         <div className="space-y-1.5">
-                            <span className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal tabular-nums text-neutral-950 tracking-tight block">
+                            <span className="font-heading text-3xl sm:text-5xl md:text-6xl font-normal tabular-nums text-neutral-950 tracking-tight block">
                                 100%
                             </span>
                             <span className="font-sans text-xs sm:text-sm text-neutral-600 leading-snug block">
@@ -138,7 +138,7 @@ export function About() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <span className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal tabular-nums text-neutral-950 tracking-tight block">
+                            <span className="font-heading text-3xl sm:text-5xl md:text-6xl font-normal tabular-nums text-neutral-950 tracking-tight block">
                                 03
                             </span>
                             <span className="font-sans text-xs sm:text-sm text-neutral-600 leading-snug block">
@@ -147,7 +147,7 @@ export function About() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <span className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal text-neutral-950 tracking-tight block">
+                            <span className="font-heading text-3xl sm:text-5xl md:text-6xl font-normal text-neutral-950 tracking-tight block">
                                 Completo
                             </span>
                             <span className="font-sans text-xs sm:text-sm text-neutral-600 leading-snug block">
@@ -156,7 +156,7 @@ export function About() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <span className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal text-neutral-950 tracking-tight block">
+                            <span className="font-heading text-3xl sm:text-5xl md:text-6xl font-normal text-neutral-950 tracking-tight block">
                                 SP
                             </span>
                             <span className="font-sans text-xs sm:text-sm text-neutral-600 leading-snug block">

@@ -100,6 +100,13 @@ export function Header() {
         <>
             <div className="w-full h-16 sm:h-18 md:h-20 pointer-events-none select-none shrink-0" aria-hidden="true" />
 
+            <div
+                aria-hidden="true"
+                className={`pointer-events-none fixed top-0 inset-x-0 z-40 h-20 sm:h-24 bg-linear-to-b from-surface-subtle/85 via-surface-subtle/35 to-transparent motion-reduce:transition-none transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isScrolled ? "opacity-100" : "opacity-0"
+                }`}
+            />
+
             <header
                 aria-label="Cabeçalho do site"
                 className={`fixed top-0 inset-x-0 z-50 w-full pointer-events-none flex justify-center motion-reduce:transition-none transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
