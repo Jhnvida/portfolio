@@ -39,12 +39,17 @@ function FullscreenProjectCard({
                         }`}
                     >
                         {hasImage ? (
-                            <img
-                                src={project.imageSrc}
-                                alt={`Interface do projeto ${project.title}`}
-                                className="h-full w-full object-cover object-center transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.015]"
-                                onError={() => setImageError(true)}
-                            />
+                            <picture className="block h-full w-full">
+                                {project.mobileImageSrc && (
+                                    <source media="(orientation: portrait)" srcSet={project.mobileImageSrc} />
+                                )}
+                                <img
+                                    src={project.imageSrc}
+                                    alt={`Interface do projeto ${project.title}`}
+                                    className="h-full w-full object-cover object-center transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.015]"
+                                    onError={() => setImageError(true)}
+                                />
+                            </picture>
                         ) : (
                             <div aria-hidden="true" className="h-full w-full bg-neutral-200" />
                         )}

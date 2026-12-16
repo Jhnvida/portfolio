@@ -11,6 +11,7 @@ export interface ProjectItem {
     year: string;
     summary: string;
     imageSrc?: string;
+    mobileImageSrc?: string;
     aspectRatio: string;
     githubUrl?: string;
     liveUrl?: string;
@@ -26,6 +27,7 @@ export const PROJECTS: ProjectItem[] = [
         summary:
             "Site autoral desenvolvido com estética editorial minimalista, tipografia cuidadosa e microinterações fluidas, priorizando o protagonismo do trabalho e o rigor técnico em acessibilidade.",
         imageSrc: "/projects/portfolio.png",
+        mobileImageSrc: "/projects/portfolio-mobile.png",
         aspectRatio: "aspect-[16/10]",
         githubUrl: "https://github.com/Jhnvida/portfolio",
         liveUrl: "https://jhnvida.dev",
@@ -46,6 +48,7 @@ export const PROJECTS: ProjectItem[] = [
         summary:
             "Aplicação web criada para casais acompanharem sua história e reunirem momentos especiais, memórias, receitas e planos futuros em um espaço íntimo e seguro.",
         imageSrc: "/projects/our-journey.png",
+        mobileImageSrc: "/projects/our-journey-mobile.png",
         aspectRatio: "aspect-[16/10]",
         githubUrl: "https://github.com/Jhnvida/our-journey",
         liveUrl: "https://our-journey-jhnvida.vercel.app",
@@ -66,6 +69,7 @@ export const PROJECTS: ProjectItem[] = [
         summary:
             "Plataforma SaaS multi-tenant para gestão operacional de lanchonetes, cafés e restaurantes, reunindo frente de caixa (PDV), tela da cozinha em tempo real (KDS), mesas, estoque e relatórios financeiros.",
         imageSrc: "/projects/conectai.png",
+        mobileImageSrc: "/projects/conectai-mobile.png",
         aspectRatio: "aspect-[16/10]",
         liveUrl: "https://conectai-five.vercel.app/",
         sections: {
